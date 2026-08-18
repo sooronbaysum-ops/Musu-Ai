@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0,
+        maximum-scale=1.0, user-scalable=no">
+
+  <title>Musu AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #070a18;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 600px;
+      height: 100vh;
+      height: 100dvh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at top,
+        #18235a 0%,
+        #090c20 45%,
+        #050713 100%);
+    }
+
+    /* HEADER */
+
+    header {
+      padding: 22px 20px 18px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .logo {
+      width: 62px;
+      height: 62px;
+      margin: auto;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+
+      background:
+        linear-gradient(135deg,
+        #4169ff,
+        #8c35ff);
+
+      box-shadow:
+        0 0 30px rgba(91,75,255,.45);
+    }
+
+    h1 {
+      margin: 10px 0 3px;
+      font-size: 27px;
+    }
+
+    .subtitle {
+      color: #9fa8c7;
+      font-size: 14px;
+    }
+
+    /* CHAT */
+
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      max-width: 86%;
+      padding: 14px 16px;
+      margin-bottom: 13px;
+      border-radius: 20px;
+      font-size: 16px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .bot {
+      margin-right: auto;
+      background: rgba(28,36,72,.95);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .user {
+      margin-left: auto;
+      background:
+        linear-gradient(135deg,
+        #4c5cff,
+        #873cff);
+    }
+
+    .time {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: #929abd;
+    }
+
+    /* QUICK BUTTONS */
+
+    .quick {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 14px;
+    }
+
+    .quick button {
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(25,31,65,.9);
+      color: #dce1ff;
+      border-radius: 18px;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    /* INPUT */
+
+    .input-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      background: rgba(9,12,29,.96);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .input-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #171d39;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 19px;
+      padding-left: 15px;
+    }
+
+    input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: white;
+      padding: 13px 8px;
+      font-size: 16px;
+    }
+
+    input::placeholder {
+      color: #777f9f;
+    }
+
+    .mic {
+      background: transparent;
+      color: #aeb7ff;
+      font-size: 20px;
+      padding: 7px;
+    }
+
+    .send {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 17px;
+      color: white;
+      font-size: 20px;
+
+      background:
+        linear-gradient(135deg,
+        #5367ff,
+        #943eff);
+
+      box-shadow:
+        0 5px 20px rgba(90,70,255,.3);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(.94);
+    }
+
+    /* WELCOME */
+
+    .welcome {
+      text-align: center;
+      padding: 25px 15px;
+      color: #aeb6d4;
+    }
+
+    .welcome strong {
+      display: block;
+      color: white;
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo">🤖</div>
+
+    <h1>Musu AI</h1>
+
+    <div class="subtitle">
+      Твой умный помощник
+    </div>
+  </header>
+
+
+  <div id="chat">
+
+    <div class="welcome">
+      <strong>Привет! 👋</strong>
+      Я Musu AI. Чем могу помочь тебе сегодня?
+    </div>
+
+    <div class="message bot">
+      Я готов отвечать на вопросы, помогать с учёбой,
+      текстами, идеями и многими другими задачами.
+    </div>
+
+  </div>
+
+
+  <div class="quick">
+
+    <button onclick="quickMessage('Помоги мне с учёбой 📚')">
+      📚 Учёба
+    </button>
+
+    <button onclick="quickMessage('Найди информацию 🔎')">
+      🔎 Поиск
+    </button>
+
+    <button onclick="quickMessage('Помоги написать текст ✍️')">
+      ✍️ Текст
+    </button>
+
+    <button onclick="quickMessage('Переведи текст 🌎')">
+      🌎 Перевод
+    </button>
+
+  </div>
+
+
+  <div class="input-area">
+
+    <div class="input-box">
+
+      <input
+        id="message"
+        type="text"
+        placeholder="Напишите сообщение..."
+        autocomplete="off"
+        onkeydown="if(event.key === 'Enter') sendMessage()"
+      >
+
+      <button class="mic"
+              onclick="voiceInput()">
+        🎙️
+      </button>
+
+    </div>
+
+    <button class="send"
+            onclick="sendMessage()">
+      ➤
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  const chat = document.getElementById("chat");
+  const input = document.getElementById("message");
+
+
+  function getTime() {
+
+    return new Date().toLocaleTimeString(
+      "ru-RU",
+      {
+        hour: "2-digit",
+        minute: "2-digit"
+      }
+    );
+
+  }
+
+
+  function addMessage(text, type) {
+
+    const message =
+      document.createElement("div");
+
+    message.className =
+      "message " + type;
+
+    message.textContent = text;
+
+    const time =
+      document.createElement("span");
+
+    time.className = "time";
+
+    time.textContent = getTime();
+
+    message.appendChild(time);
+
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+
+  }
+
+
+  function sendMessage() {
+
+    const text =
+      input.value.trim();
+
+    if (!text) return;
+
+    addMessage(text, "user");
+
+    input.value = "";
+
+    setTimeout(() => {
+
+      addMessage(
+        "Я получил твоё сообщение 🤖\n\n" +
+        "Сейчас я работаю в демонстрационном режиме. " +
+        "Следующим шагом мы подключим настоящий ИИ к Musu AI.",
+        "bot"
+      );
+
+    }, 600);
+
+  }
+
+
+  function quickMessage(text) {
+
+    input.value = text;
+
+    sendMessage();
+
+  }
+
+
+  function voiceInput() {
+
+    if (!("webkitSpeechRecognition" in window)) {
+
+      addMessage(
+        "Голосовой ввод пока не поддерживается этим браузером.",
+        "bot"
+      );
+
+      return;
+    }
+
+    const recognition =
+      new webkitSpeechRecognition();
+
+    recognition.lang = "ru-RU";
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+
+      input.value =
+        event.results[0][0].transcript;
+
+    };
+
+  }
+
+</script>
+
+</body>
+</html>
